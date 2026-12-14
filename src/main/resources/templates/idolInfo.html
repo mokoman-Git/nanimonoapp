@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja">
+<header>
+  <meta charset="UTF-8">
+  <title>アイドルの詳細情報</title>
+</header>
+
+<body>
+  <h1 th:text="${name} + 'の詳細情報'">の詳細情報</h1>
+  <p th:text="'アイドルID：' + ${idolId}">アイドルのID</p>
+  <p th:text="'名前：' + ${name}">アイドルの名前</p>
+  <p th:text="'年齢：' + ${age}">年齢</p>
+</body>
+
+</html>
