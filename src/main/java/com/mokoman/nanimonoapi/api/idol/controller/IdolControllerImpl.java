@@ -1,7 +1,7 @@
-package com.mokoman.samplewebapi.api.idol.controller;
+package com.mokoman.nanimonoapi.api.idol.controller;
 
-import com.mokoman.samplewebapi.api.idol.dto.Idol;
-import com.mokoman.samplewebapi.api.idol.service.IdolService;
+import com.mokoman.nanimonoapi.api.idol.dto.Idol;
+import com.mokoman.nanimonoapi.api.idol.service.IdolService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

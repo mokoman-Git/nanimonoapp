@@ -1,2 +1,2 @@
-# samplewebapi
-webapiを作る練習用repository
+# nanimonoapp 
+nanimonoのwebアプリを作る練習用repository

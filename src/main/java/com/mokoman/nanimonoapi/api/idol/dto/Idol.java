@@ -1,4 +1,4 @@
-package com.mokoman.samplewebapi.api.idol.dto;
+package com.mokoman.nanimonoapi.api.idol.dto;
 
 import lombok.Builder;
 import lombok.Getter;

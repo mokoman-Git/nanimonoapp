@@ -1,4 +1,4 @@
-package com.mokoman.samplewebapi.resources.entity;
+package com.mokoman.nanimonoapi.resources.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
