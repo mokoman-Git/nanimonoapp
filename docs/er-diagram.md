@@ -1,0 +1,60 @@
+```mermaid
+erDiagram
+  idol_mst ||--|| user_favorite_idols : ""
+  permission_mst ||--|| role_permission_mst : ""
+  role_mst ||--|| role_permission_mst : ""
+  role_permission_mst
+  users ||--o{ role_permission_mst : ""
+  users ||--o{ user_favorite_idols : ""
+  user_favorite_idols
+
+  idol_mst{
+    bigint idol_id PK "アイドルID"
+    varchar(100) name "氏名"
+    int age "年齢"
+    date birthday "誕生日"
+  }
+
+  permission_mst{
+    bigint permission_id PK "権限ID"
+    varchar(50) permission_code UK "権限コード"
+    varchar(100) permission_name "権限名"
+    timestamptz created_at "作成日"
+    timestamptz updated_at "更新日"
+  }
+
+  role_mst{
+    bigint role_id PK "ロールID"
+    varchar(50) role_code UK "ロールコード"
+    varchar(100) role_name "ロール名"
+    timestamptz created_at "作成日"
+    timestamptz updated_at "更新日"
+  }
+
+  role_permission_mst{
+    bigint user_id PK,FK "ユーザーID"
+    bigint role_id PK,FK "ロールID"
+    bigint permission_id PK,FK "権限ID"
+    timestamptz created_at "作成日"
+    timestamptz updated_at "更新日"
+  }
+
+  users{
+    bigint user_ud PK "ユーザーID"
+    text email UK "メールアドレス"
+    text password_hash "パスワード"
+    varchar(100) display_name "表示名"
+	  varchar(100) name "氏名"
+	  int age "年齢"
+	  bigint role_id FK "ロールID"
+    timestamptz created_at "作成日"
+    timestamptz updated_at "更新日"
+	  bool is_active "稼働フラグ"
+	　bool is_deleted "削除フラグ"
+  }
+
+  user_favorite_idols{
+    bigint user_id PK,FK "ユーザーID"
+    bigint idol_id PK,FK "アイドルID"
+  }
+```
