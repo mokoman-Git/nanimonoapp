@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: nanimonoapp
   datasource:
     url: jdbc:postgresql://localhost:5432/idol_webapi
     username: postgres
