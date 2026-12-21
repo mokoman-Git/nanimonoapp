@@ -11,8 +11,15 @@ erDiagram
   idol_mst{
     bigint idol_id PK "アイドルID"
     varchar(100) name "氏名"
+    varchar(100) name_kana "氏名カナ"
+    varchar(50) last_name "姓"
+    varchar(50) first_name "名"
+    varchar(50) last_name_kana "セイ"
+    varchar(50) first_name_kana "メイ"
     int age "年齢"
+    varchar(50) color "色"
     date birthday "誕生日"
+    boolean is_retirement "引退フラグ"
   }
 
   permission_mst{
