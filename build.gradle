@@ -55,13 +55,20 @@ tasks.named('test') {
 
 // Javaコンパイル時に文字コードをUTF-8指定する
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
+  options.encoding = 'UTF-8'
 }
 
 spotless {
 	lineEndings = "UNIX"
   java {
     googleJavaFormat()
+  }
+
+	// build.gradle や設定ファイル・SQL・YAMLなど対象を広げたい場合
+  format('misc') {
+    target '*.gradle', '*.md', '.gitignore', 'src/**/*.yml', 'src/**/*.yaml', 'src/**/*.sql','src/**/*.html'
+    trimTrailingWhitespace()
+    endWithNewline()
   }
 }
 
