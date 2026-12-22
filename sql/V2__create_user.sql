@@ -24,24 +24,34 @@ create table users(
   display_name varchar(100) not null unique,
   name varchar(100) not null,
   age int not null,
-  role_id bigint references role_mst(role_id),
   created_at timestamptz not null default current_timestamp,
   updated_at timestamptz not null default current_timestamp,
   is_active boolean not null default false,
   is_deleted boolean not null default false
 );
 
--- ロール・権限 中間マスタ
-create table role_permission_mst(
-  user_id bigint not null references users(user_id),
+-- ロール / 権限
+-- ロールに権限を持たせるためのテーブル（一つのロールが複数の権限を持てる）
+create table role_permissions(
   role_id bigint not null references role_mst(role_id),
   permission_id bigint not null references permission_mst(permission_id),
   created_at timestamptz not null default current_timestamp,
   updated_at timestamptz not null default current_timestamp,
-  primary key(user_id,role_id,permission_id)
+  primary key(role_id,permission_id)
+);
+
+-- ユーザー / ロール
+-- ユーザーにロールを持たせるためのテーブル（ユーザーは複数のロールを持てる）
+create table user_roles(
+  user_id bigint not null references users(user_id),
+  role_id bigint not null references role_mst(role_id),
+  created_at timestamptz not null default current_timestamp,
+  updated_at timestamptz not null default current_timestamp,
+  primary key(user_id,role_id)
 );
 
 -- 推しテーブル
+-- ユーザーは複数の推しを作れるようになる
 create table user_favorite_idols(
   user_id bigint not null references users(user_id),
   idol_id bigint not null references idol_mst(idol_id),

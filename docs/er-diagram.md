@@ -1,12 +1,11 @@
 ```mermaid
 erDiagram
-  idol_mst ||--|| user_favorite_idols : ""
-  permission_mst ||--|| role_permission_mst : ""
-  role_mst ||--|| role_permission_mst : ""
-  role_permission_mst
-  users ||--o{ role_permission_mst : ""
+  idol_mst ||--o{ user_favorite_idols : ""
+  permission_mst ||--o{ role_permissions : ""
+  role_mst ||--o{ role_permissions : ""
+  role_mst ||--o{ user_roles : ""
   users ||--o{ user_favorite_idols : ""
-  user_favorite_idols
+  users ||--o{ user_roles : ""
 
   idol_mst{
     bigint idol_id PK "アイドルID"
@@ -38,22 +37,27 @@ erDiagram
     timestamptz updated_at "更新日"
   }
 
-  role_permission_mst{
-    bigint user_id PK,FK "ユーザーID"
+  role_permissions{
     bigint role_id PK,FK "ロールID"
     bigint permission_id PK,FK "権限ID"
     timestamptz created_at "作成日"
     timestamptz updated_at "更新日"
   }
 
+  user_roles{
+    bigint user_id PK,FK "ユーザーID"
+    bigint role_id PK,FK "ロールID"
+    timestamptz created_at "作成日"
+    timestamptz updated_at "更新日"
+  }
+
   users{
-    bigint user_ud PK "ユーザーID"
+    bigint user_id PK "ユーザーID"
     text email UK "メールアドレス"
     text password_hash "パスワード"
-    varchar(100) display_name "表示名"
+    varchar(100) display_name UK "表示名"
 	  varchar(100) name "氏名"
 	  int age "年齢"
-	  bigint role_id FK "ロールID"
     timestamptz created_at "作成日"
     timestamptz updated_at "更新日"
 	  bool is_active "稼働フラグ"
