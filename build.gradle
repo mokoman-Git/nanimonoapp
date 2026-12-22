@@ -73,7 +73,7 @@ spotless {
 }
 
 flyway {
-	url = 'jdbc:postgresql://localhost:5432/idol_webapi'
+	url = 'jdbc:postgresql://localhost:25432/nanimonodb'
 	user = 'postgres'
 	password = 'postgres'
 	locations = ['filesystem:sql']
