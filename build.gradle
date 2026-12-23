@@ -76,6 +76,6 @@ flyway {
 	url = 'jdbc:postgresql://localhost:25432/nanimonodb'
 	user = 'postgres'
 	password = 'postgres'
-	locations = ['filesystem:sql']
+	locations = ['filesystem:src/main/resources/migration']
 	cleanDisabled = false
 }
