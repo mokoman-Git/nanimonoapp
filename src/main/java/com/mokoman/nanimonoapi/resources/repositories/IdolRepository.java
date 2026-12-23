@@ -1,6 +1,6 @@
-package com.mokoman.samplewebapi.resources.repositories;
+package com.mokoman.nanimonoapi.resources.repositories;
 
-import com.mokoman.samplewebapi.resources.entity.Idol;
+import com.mokoman.nanimonoapi.resources.entity.Idol;
 import java.sql.SQLException;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

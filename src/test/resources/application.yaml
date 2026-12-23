@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: nanimonoapp
+  datasource:
+    url: jdbc:postgresql://localhost:25432/nanimonodb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver

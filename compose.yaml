@@ -1,0 +1,13 @@
+services:
+  postgresql:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: nanimonodb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "25432:5432"
+  swagger:
+    image: swaggerapi/swagger-ui:latest
+    ports:
+      - "8081:8080"

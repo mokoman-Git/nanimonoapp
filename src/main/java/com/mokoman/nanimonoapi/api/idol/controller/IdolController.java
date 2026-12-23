@@ -1,4 +1,4 @@
-package com.mokoman.samplewebapi.api.idol.controller;
+package com.mokoman.nanimonoapi.api.idol.controller;
 
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
