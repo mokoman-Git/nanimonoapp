@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>アカウント</title>
+</head>
+
+<body>
+  <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+  <div>
+    <h1 th:text="'ようこそ'+${displayName}"></h1>
+  </div>
+
+  <div>
+    <a href="/account/signup">アカウント登録</a>
+  </div>
+</body>
+
+</html>
