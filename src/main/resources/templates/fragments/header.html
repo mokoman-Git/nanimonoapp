@@ -4,9 +4,16 @@
   <!-- fragmentはthymeleafの機能でコンポーネントを細分化して他のソースコードから使いまわせるようにするというもの（一般的にはインクルード機能と呼ぶらしい） -->
   <header th:fragment="siteHeader">
     <nav>
-      <a th:href="@{/}">ホーム</a>
-      <a th:href="@{/member}">メンバー</a>
-      <a th:href="@{/account}">アカウント</a>
+      <span class="home">
+        <a th:href="@{/}">NANIMONO</a>
+      </span>
+      <span class="navigation">
+        <a th:href="@{/}">HOME</a>
+        <a th:href="@{/news}">NEWS</a>
+        <a th:href="@{/member}">MEMBER</a>
+        <a th:href="@{/account}">ACCOUNT</a>
+        <a th:href="@{/contact}">CONTACT</a>
+      </span>
     </nav>
   </header>
 </html>

@@ -3,16 +3,23 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>メンバー一覧</title>
+  <title>NANIMONO非公式ファンサイト</title>
+  <link rel="stylesheet" th:href="@{/css/common.css}"/>
+  <link rel="stylesheet" th:href="@{/css/header.css}"/>
+  <link rel="stylesheet" th:href="@{/css/member.css}"/>
 </head>
 
 <body>
   <div th:replace="~{fragments/header :: siteHeader}"></div>
 
-  <div>
+  <div class="member">
+    <p>MEMBER</p>
+  </div>
+
+  <div class="member-grid">
     <figure>
       <a href="member/hinata-yuma">
-        <img th:src="@{/images/ひなたゆま.jpg}" alt="ひなたゆま" width="200">
+        <img th:src="@{/images/ひなたゆま.jpg}" alt="ひなたゆま" width="220">
         <figcaption>
           <strong>ひなたゆま</strong>
           <p>Hinata Yuma</p>
@@ -21,7 +28,7 @@
     </figure>
     <figure>
       <a href="member/negishi-purin">
-        <img th:src="@{/images/眠岸ぷりん.jpg}" alt="眠岸ぷりん" width="200">
+        <img th:src="@{/images/眠岸ぷりん.jpg}" alt="眠岸ぷりん" width="220">
         <figcaption>
           <strong>眠岸ぷりん</strong>
           <p>Negishi Purin</p>
@@ -30,7 +37,7 @@
     </figure>
     <figure>
       <a href="member/toma-mifuyu">
-        <img th:src="@{/images/柊真ミフユ.jpg}" alt="柊真ミフユ" width="200">
+        <img th:src="@{/images/柊真ミフユ.jpg}" alt="柊真ミフユ" width="220">
         <figcaption>
           <strong>柊真ミフユ</strong>
           <p>Toma Mifuyu</p>
@@ -39,7 +46,7 @@
     </figure>
     <figure>
       <a href="member/shion-rinka">
-        <img th:src="@{/images/紫苑りんか.jpg}" alt="紫苑りんか" width="200">
+        <img th:src="@{/images/紫苑りんか.jpg}" alt="紫苑りんか" width="220">
         <figcaption>
           <strong>紫苑りんか</strong>
           <p>Shion Rinka</p>
@@ -48,7 +55,7 @@
     </figure>
     <figure>
       <a href="member/rinne-neru">
-        <img th:src="@{/images/輪廻ねる.jpg}" alt="輪廻ねる" width="200">
+        <img th:src="@{/images/輪廻ねる.jpg}" alt="輪廻ねる" width="220">
         <figcaption>
           <strong>輪廻ねる</strong>
           <p>Rinne Neru</p>
@@ -57,7 +64,7 @@
     </figure>
     <figure>
       <a href="member/asahina-ron">
-        <img th:src="@{/images/朝比奈ろん.jpg}" alt="朝比奈ろん" width="200">
+        <img th:src="@{/images/朝比奈ろん.jpg}" alt="朝比奈ろん" width="220">
         <figcaption>
           <strong>朝比奈ろん</strong>
           <p>Asahina Ron</p>

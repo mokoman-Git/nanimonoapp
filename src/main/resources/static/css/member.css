@@ -1,0 +1,42 @@
+.member{
+  /* font-sizeに応じて自動でpx数分のmarginを作成してくれるらしい */
+  font-size: 32px;
+  font-weight: bold;
+  color: rgb(146, 60, 226);
+  text-align: center;
+  align-items: center;
+}
+
+.member-grid{
+  max-width: 1040px;
+  /* autoは余った予約で中央ぞろえにするという意味 */
+  margin: 32px auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+
+.member-grid figure{
+  margin: 0 auto;
+  /* 0.2秒かけて「opacity」による見た目の変化が変わるように設定 */
+  transition: opacity 0.2s ease;
+}
+
+.member-grid figure:hover{
+  /* ホバー時に不当明度を75%にする */
+  opacity: 0.75;
+}
+
+.member-grid figure a{
+  text-decoration: none;
+  color: rgb(36, 36, 36);
+}
+
+.member-grid img{
+  margin-bottom: 8px;
+}
+
+.member-grid figcaption{
+  text-align: center;
+  line-height: 8px;
+}
