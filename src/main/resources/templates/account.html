@@ -6,10 +6,15 @@
   <title>NANIMONO非公式ファンサイト</title>
   <link rel="stylesheet" th:href="@{/css/common.css}"/>
   <link rel="stylesheet" th:href="@{/css/header.css}"/>
+  <link rel="stylesheet" th:href="@{/css/page-title.css}"/>
 </head>
 
 <body>
   <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+  <div class="page-title">
+    <h2>ACCOUNT
+  </div>
 
   <div>
     <h1 th:text="'ようこそ'+${displayName}"></h1>

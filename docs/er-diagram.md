@@ -6,6 +6,7 @@ erDiagram
   role_mst ||--o{ user_roles : ""
   users ||--o{ user_favorite_idols : ""
   users ||--o{ user_roles : ""
+  news }o--|| users : ""
 
   idol_mst{
     bigint idol_id PK "アイドルID"
@@ -68,5 +69,16 @@ erDiagram
   user_favorite_idols{
     bigint id PK,FK "ユーザーID"
     bigint idol_id PK,FK "アイドルID"
+  }
+
+  news{
+    bigint news_id PK "ニュースID"
+    bigint user_id FK "ユーザーID"
+    varchar(100) title "タイトル"
+    varchar(500) content "コンテンツ"
+    text thumbnail_url "サムネイルURL"
+    timestamptz publish_at "投稿日"
+    timestamptz updated_at "更新日"
+    boolean is_deleted "削除フラグ"
   }
 ```
