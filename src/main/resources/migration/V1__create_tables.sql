@@ -33,7 +33,8 @@ create table permission_mst(
 
 -- ユーザーテーブル
 create table users(
-  user_id bigint generated always as identity primary key,
+  id bigint generated always as identity primary key,
+  user_id varchar(30) not null unique,
   email TEXT not null unique,
   password_hash TEXT not null,
   display_name varchar(100) not null unique,
@@ -58,18 +59,18 @@ create table role_permissions(
 -- ユーザー / ロール
 -- ユーザーにロールを持たせるためのテーブル（ユーザーは複数のロールを持てる）
 create table user_roles(
-  user_id bigint not null references users(user_id),
+  id bigint not null references users(id),
   role_id bigint not null references role_mst(role_id),
   created_at timestamptz not null default current_timestamp,
   updated_at timestamptz not null default current_timestamp,
-  primary key(user_id,role_id)
+  primary key(id,role_id)
 );
 
 -- 推しテーブル
 -- ユーザーは複数の推しを作れるようになる
 create table user_favorite_idols(
-  user_id bigint not null references users(user_id),
+  id bigint not null references users(id),
   idol_id bigint not null references idol_mst(idol_id),
-  -- 複合主キーで「user_id」「idol_id」の二つのカラムで一意にしてる。
-  primary key(user_id,idol_id)
+  -- 複合主キーで「id」「idol_id」の二つのカラムで一意にしてる。
+  primary key(id,idol_id)
 );

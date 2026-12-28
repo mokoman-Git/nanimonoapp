@@ -6,6 +6,7 @@ erDiagram
   role_mst ||--o{ user_roles : ""
   users ||--o{ user_favorite_idols : ""
   users ||--o{ user_roles : ""
+  news }o--|| users : ""
 
   idol_mst{
     bigint idol_id PK "アイドルID"
@@ -45,14 +46,15 @@ erDiagram
   }
 
   user_roles{
-    bigint user_id PK,FK "ユーザーID"
+    bigint id PK,FK "ユーザーID"
     bigint role_id PK,FK "ロールID"
     timestamptz created_at "作成日"
     timestamptz updated_at "更新日"
   }
 
   users{
-    bigint user_id PK "ユーザーID"
+    bigint id PK "ID"
+    varchar(30) user_id UK "ユーザーID"
     text email UK "メールアドレス"
     text password_hash "パスワード"
     varchar(100) display_name UK "表示名"
@@ -65,7 +67,18 @@ erDiagram
   }
 
   user_favorite_idols{
-    bigint user_id PK,FK "ユーザーID"
+    bigint id PK,FK "ユーザーID"
     bigint idol_id PK,FK "アイドルID"
+  }
+
+  news{
+    bigint news_id PK "ニュースID"
+    bigint user_id FK "ユーザーID"
+    varchar(100) title "タイトル"
+    varchar(500) content "コンテンツ"
+    text thumbnail_url "サムネイルURL"
+    timestamptz publish_at "投稿日"
+    timestamptz updated_at "更新日"
+    boolean is_deleted "削除フラグ"
   }
 ```

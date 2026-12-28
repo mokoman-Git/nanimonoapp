@@ -1,13 +1,15 @@
 services:
-  postgresql:
-    image: postgres:latest
-    environment:
+  postgresql: # postgresqlっていうコンテナ名にしてる
+    image: postgres:latest # DockerHubからpostgresqlのイメージを取得する（タグ名:ver）
+    environment: # 作成するDBの環境変数
       POSTGRES_DB: nanimonodb
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-    ports:
+    ports: # ポートフォアディング（左がホストのポート番号、右がコンテナのポート番号）
       - "25432:5432"
-  swagger:
-    image: swaggerapi/swagger-ui:latest
+    volumes:
+      - ./pgdata:/var/lib/postgresql
+  swagger-editor:
+    image: swaggerapi/swagger-editor:latest
     ports:
-      - "8081:8080"
+      - "8081:80"

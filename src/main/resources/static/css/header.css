@@ -1,0 +1,36 @@
+header{
+  background-color: rgb(146, 60, 226);
+  margin: 0;
+  padding: 18px;
+}
+
+header nav{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header nav a{
+  color: white;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+
+/* ヘッダーのナビゲーションのエフェクト */
+header nav a:hover{
+  filter: brightness(80%);
+}
+
+.home,.navigation{
+  font-weight: bold;
+}
+
+.home{
+  font-size: 24px;
+}
+
+.navigation{
+  font-size: small;
+  display: flex;
+  gap: 16px;
+}
