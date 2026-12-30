@@ -14,5 +14,16 @@
     <div class="page-title">
       <h2>NEWS
     </div>
+
+    <main>
+      <!-- List<News>が空か判定 -->
+      <p th:if="${#lists.isEmpty(news)}">現在お知らせはありません。</p>
+
+      <ul th:unless="${#lists.isEmpty(news)}">
+        <li th:each="news : ${news}">
+          <span th:text="${news.publishedAt}">2026-12-30</span>
+        </li>
+      </ul>
+    </main>
   </body>
 </html>

@@ -1,4 +1,4 @@
-create table news_table(
+create table news(
   news_id bigint generated always as identity primary key,
   user_id bigint not null references users(id),
   title varchar(100) not null,
