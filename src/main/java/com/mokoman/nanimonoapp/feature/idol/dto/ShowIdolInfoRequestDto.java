@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Builder
 @Getter
-public class Idol {
+public class ShowIdolInfoRequestDto {
 
   private Integer idolId;
 

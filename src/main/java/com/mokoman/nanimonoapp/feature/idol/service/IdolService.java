@@ -1,6 +1,6 @@
 package com.mokoman.nanimonoapp.feature.idol.service;
 
-import com.mokoman.nanimonoapp.feature.idol.dto.Idol;
+import com.mokoman.nanimonoapp.feature.idol.dto.ShowIdolInfoRequestDto;
 import java.sql.SQLException;
 
 public interface IdolService {
@@ -12,5 +12,5 @@ public interface IdolService {
    * @return アイドルの情報
    * @throws Exception
    */
-  Idol getIdolInfo(Integer idolId) throws SQLException;
+  ShowIdolInfoRequestDto getIdolInfo(Integer idolId) throws SQLException;
 }

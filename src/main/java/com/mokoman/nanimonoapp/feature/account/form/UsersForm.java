@@ -1,4 +1,4 @@
-package com.mokoman.nanimonoapp.feature.account.dto;
+package com.mokoman.nanimonoapp.feature.account.form;
 
 import jakarta.validation.constraints.*;
 import lombok.Builder;
@@ -6,16 +6,16 @@ import lombok.Getter;
 
 @Builder
 @Getter
-public class UsersDto {
+public class UsersForm {
 
   @NotBlank
-  @Size(min = 10, max = 30, message = "ユーザー名は10~30文字で入力してください。")
+  @Size(min = 10, max = 30, message = "ユーザーIDは10~30文字で入力してください。")
   private String userId;
 
   @NotBlank private String email;
 
   @NotBlank
-  @Size(min = 10, max = 30, message = "ユーザー名は10~30文字で入力してください。")
+  @Size(min = 10, max = 30, message = "passwordは10~30文字で入力してください。")
   private String password;
 
   @NotBlank private String displayName;

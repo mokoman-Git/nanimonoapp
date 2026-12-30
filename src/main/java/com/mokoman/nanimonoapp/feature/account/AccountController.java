@@ -1,6 +1,6 @@
 package com.mokoman.nanimonoapp.feature.account;
 
-import com.mokoman.nanimonoapp.feature.account.dto.UsersDto;
+import com.mokoman.nanimonoapp.feature.account.form.UsersForm;
 import com.mokoman.nanimonoapp.feature.account.service.AccountService;
 import java.sql.SQLException;
 import lombok.RequiredArgsConstructor;
@@ -42,10 +42,10 @@ public class AccountController {
    * @return
    */
   @PostMapping("/account/signup")
-  public String signup(@ModelAttribute UsersDto dto, Model model) {
+  public String signup(@ModelAttribute UsersForm form, Model model) {
     try {
-      service.signup(dto);
-      model.addAttribute("displayName", dto.getDisplayName());
+      service.signup(form);
+      model.addAttribute("displayName", form.getDisplayName());
       return "account";
     } catch (SQLException e) {
       IO.println(e.getCause());

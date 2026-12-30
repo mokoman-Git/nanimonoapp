@@ -1,6 +1,6 @@
 package com.mokoman.nanimonoapp.feature.account.service;
 
-import com.mokoman.nanimonoapp.feature.account.dto.UsersDto;
+import com.mokoman.nanimonoapp.feature.account.form.UsersForm;
 import java.sql.SQLException;
 
 public interface AccountService {
@@ -10,5 +10,5 @@ public interface AccountService {
    *
    * @param dto ユーザーDto
    */
-  void signup(UsersDto dto) throws SQLException;
+  void signup(UsersForm form) throws SQLException;
 }

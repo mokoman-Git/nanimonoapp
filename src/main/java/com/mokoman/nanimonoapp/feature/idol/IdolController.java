@@ -1,6 +1,6 @@
 package com.mokoman.nanimonoapp.feature.idol;
 
-import com.mokoman.nanimonoapp.feature.idol.dto.Idol;
+import com.mokoman.nanimonoapp.feature.idol.dto.ShowIdolInfoRequestDto;
 import com.mokoman.nanimonoapp.feature.idol.service.IdolService;
 import java.sql.SQLException;
 import lombok.RequiredArgsConstructor;
@@ -39,7 +39,7 @@ public class IdolController {
   public String showIdolInfo(@RequestParam Integer idolId, Model model) {
 
     try {
-      Idol idol = service.getIdolInfo(idolId);
+      ShowIdolInfoRequestDto idol = service.getIdolInfo(idolId);
       model.addAttribute("idolId", idol.getIdolId());
       model.addAttribute("name", idol.getName());
       model.addAttribute("age", idol.getAge());

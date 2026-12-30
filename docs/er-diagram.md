@@ -54,7 +54,7 @@ erDiagram
 
   users{
     bigint id PK "ID"
-    varchar(30) user_id UK "ユーザーID"
+    varchar(30) id UK "ユーザーID"
     text email UK "メールアドレス"
     text password_hash "パスワード"
     varchar(100) display_name UK "表示名"
